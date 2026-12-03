@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.env
+keys.json
+studionet_key.txt
+__pycache__/
+*.pyc
+video/stills/

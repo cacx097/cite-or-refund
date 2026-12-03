@@ -1,0 +1,7 @@
+{
+  "escrowUid": "0x9d8135d1dcda48e8d5da8cde37586af1935ac07cb5f260a7c9fbcb566e055c76",
+  "fulfillmentUid": "0xa624fc92af477306b22cfa835c6999afda19f2f19104cf4cb1ee3feeb90e02df",
+  "decision": false,
+  "tx": "0x4ad9fff52d541b215fa410bc444a57d8953d09aa758a686812f80e403e349b1f",
+  "genlayerRef": "0xFe7ab115b80b672A5D4B1ba2CE5c2396caDEdE6a#verdict-sha256:c0f1d38e3befeb87fd6b837ad353bf240bb0c74f1a56d1d585a09ceb0560898b"
+}

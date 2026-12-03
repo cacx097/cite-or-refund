@@ -1,0 +1,7 @@
+{
+  "escrowUid": "0x9d8135d1dcda48e8d5da8cde37586af1935ac07cb5f260a7c9fbcb566e055c76",
+  "fulfillmentUid": "0xa624fc92af477306b22cfa835c6999afda19f2f19104cf4cb1ee3feeb90e02df",
+  "tx": "0x4c6f76b187d777dd9538ce38790a18d34842b8391b8fc72a02336278e34d9902",
+  "requestTx": "0x7bb34f8cb6c2a0a7f73de7719f648ca1101d6fbfd30fd0abeb2cd5ba7ce82307",
+  "report": "{\"claims\":[{\"claim\":\"Alkahest TrustedOracleArbiter stores each oracle decision under a key built from the fulfillment UID and the demand context.\",\"source\":\"https://raw.githubusercontent.com/arkhai-io/alkahest/main/contracts/src/arbiters/trusted-oracle/TrustedOracleArbiter.sol\"},{\"claim\":\"TrustedOracleArbiter charges the oracle a 1% fee on every arbitration it records.\",\"source\":\"https://raw.githubusercontent.com/arkhai-io/alkahest/main/contracts/src/arbiters/trusted-oracle/TrustedOracleArbiter.sol\"},{\"claim\":\"Internet Court lists Arkhai under the contracts and obligations layer of its stack.\",\"source\":\"https://raw.githubusercontent.com/internet-court/internet-court-skill/main/README.md\"}]}"
+}

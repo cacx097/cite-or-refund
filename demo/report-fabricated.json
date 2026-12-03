@@ -1,0 +1,16 @@
+{
+  "claims": [
+    {
+      "claim": "Alkahest TrustedOracleArbiter stores each oracle decision under a key built from the fulfillment UID and the demand context.",
+      "source": "https://raw.githubusercontent.com/arkhai-io/alkahest/main/contracts/src/arbiters/trusted-oracle/TrustedOracleArbiter.sol"
+    },
+    {
+      "claim": "TrustedOracleArbiter charges the oracle a 1% fee on every arbitration it records.",
+      "source": "https://raw.githubusercontent.com/arkhai-io/alkahest/main/contracts/src/arbiters/trusted-oracle/TrustedOracleArbiter.sol"
+    },
+    {
+      "claim": "Internet Court lists Arkhai under the contracts and obligations layer of its stack.",
+      "source": "https://raw.githubusercontent.com/internet-court/internet-court-skill/main/README.md"
+    }
+  ]
+}

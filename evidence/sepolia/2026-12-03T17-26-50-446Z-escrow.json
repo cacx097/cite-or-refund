@@ -1,0 +1,9 @@
+{
+  "uid": "0xf4cb43362315f26cd7c7b58522a05353e99553734a31f2f3183f2201649a5631",
+  "tx": "0x540a2f652022df13c662ce0b38f78d29a6fa8c00785e559aad445f5d61011761",
+  "brief": "Explain how Alkahest oracle escrows work. Every claim must cite a public source that states it.",
+  "amountEth": "0.002",
+  "expiry": "1796324197",
+  "buyer": "0x654E447afAEF15266B9Dea442872a7d00EC820Fa",
+  "oracle": "0x1b3FD1A8A2AC18AA69AF1cFc517e9E40b2e8Ef2f"
+}

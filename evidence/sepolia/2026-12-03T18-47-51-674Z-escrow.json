@@ -1,0 +1,9 @@
+{
+  "uid": "0xfda248f9a1c28d99ca036faea20f17b7583b7db5ed31a701251b4b55bd3bc735",
+  "tx": "0x3a4b92101144b18317022ff0729e5354f820736afb254dd3fa23c2278d53b506",
+  "brief": "Answer three questions about Alkahest oracle escrows, one claim each with a public source that states it: (1) what key oracle decisions are stored under, (2) who may request arbitration, (3) whether an escrow with no expiration time can be reclaimed.",
+  "amountEth": "0.002",
+  "expiry": "1796332662",
+  "buyer": "0x654E447afAEF15266B9Dea442872a7d00EC820Fa",
+  "oracle": "0x1b3FD1A8A2AC18AA69AF1cFc517e9E40b2e8Ef2f"
+}

@@ -1,0 +1,137 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:#f4f1ea;color:#16171b;font-family:"Segoe UI",system-ui,sans-serif;position:relative}
+.mono{font-family:Consolas,"Cascadia Mono",monospace}
+.scene{position:absolute;inset:0;opacity:0;animation:show var(--d) linear both;animation-delay:var(--s)}
+@keyframes show{0%{opacity:0}4%{opacity:1}96%{opacity:1}100%{opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes strike{from{width:0}to{width:100%}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(22,23,27,.0)}50%{box-shadow:0 0 0 18px rgba(22,23,27,.06)}}
+.a{opacity:0;animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+.p{opacity:0;animation:pop .55s cubic-bezier(.2,.8,.2,1) both}
+.logos{display:flex;gap:70px;align-items:center;justify-content:center}
+.logos img{height:56px}
+.k{font-size:26px;letter-spacing:.18em;text-transform:uppercase;color:#6b6457;font-weight:600}
+h1{font-size:150px;font-weight:800;letter-spacing:-4px;line-height:1}
+h2{font-size:64px;font-weight:750;letter-spacing:-1.5px;line-height:1.1}
+.lead{font-size:40px;color:#4a463f;line-height:1.35}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:34px}
+.wrap{position:absolute;inset:60px 110px 110px;display:flex;flex-direction:column;gap:22px}
+.row{display:flex;gap:28px;align-items:stretch}
+.box{background:#fffdf8;border:2px solid #d9d2c3;border-radius:22px;padding:28px 34px;flex:1}
+.box .t{font-size:24px;color:#6b6457;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.box .v{font-size:40px;font-weight:700}
+.arrow{align-self:center;font-size:60px;color:#9b927f}
+.claim{display:flex;align-items:center;gap:26px;background:#fffdf8;border:2px solid #d9d2c3;border-radius:18px;padding:14px 28px;font-size:30px;position:relative}
+.claim .src{font-size:21px;color:#7d7668;margin-top:6px}
+.badge{min-width:230px;text-align:center;font-size:24px;font-weight:800;letter-spacing:.06em;border-radius:12px;padding:12px 10px}
+.ok{background:#e3f1e6;color:#1f6b37}
+.no{background:#f9e1df;color:#a3221b}
+.verdict{font-size:104px;font-weight:850;letter-spacing:-3px}
+.green{color:#1f6b37}.red{color:#a3221b}
+.tx{font-size:26px;color:#5d584e}
+.bar{height:10px;background:#16171b;border-radius:5px;transform-origin:left;animation:grow 1.2s ease both}
+.strikeline{position:absolute;left:28px;top:50%;height:4px;background:#a3221b;animation:strike .6s ease both}
+.validators{display:flex;gap:22px}
+.val{width:88px;height:88px;border-radius:50%;background:#16171b;color:#f4f1ea;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;animation:pop .5s both, pulse 1.6s ease-in-out infinite}
+.cmd{background:#16171b;color:#e9e4d8;border-radius:18px;padding:30px 38px;font-size:30px;line-height:1.6}
+.cmd .c{color:#8fd19e}
+.foot{position:absolute;left:110px;right:110px;bottom:50px;display:flex;justify-content:space-between;align-items:center;font-size:22px;color:#7d7668}
+.foot img{height:28px;margin-left:26px}
+img.ark{filter:brightness(0)}
+</style></head><body>
+
+<!-- 0-5s title -->
+<section class="scene" style="--s:0s;--d:5s">
+  <div class="center">
+    <div class="logos a" style="animation-delay:.2s"><img src="assets/internetcourt.svg"><img src="assets/genlayer.svg"><img class="ark" src="assets/arkhai.svg"></div>
+    <h1 class="a" style="animation-delay:.7s">Cite or Refund</h1>
+    <div class="lead a" style="animation-delay:1.3s;max-width:1300px">An agent pays for research only if every claim<br>is stated by the source it cites.</div>
+  </div>
+</section>
+
+<!-- 5-11s setup -->
+<section class="scene" style="--s:5s;--d:6s">
+  <div class="wrap" style="justify-content:center">
+    <div class="k a" style="animation-delay:5.1s">Ethereum Sepolia · Arkhai Alkahest</div>
+    <div class="row">
+      <div class="box a" style="animation-delay:5.4s"><div class="t">Buyer agent</div><div class="v">locks 0.002 ETH</div><div class="tx mono" style="margin-top:10px">NativeTokenEscrowObligation</div></div>
+      <div class="arrow a" style="animation-delay:6.0s">→</div>
+      <div class="box a" style="animation-delay:6.3s"><div class="t">Demand</div><div class="v">TrustedOracleArbiter</div><div class="tx" style="margin-top:10px">"Answer 3 questions about Alkahest escrows, one sourced claim each."</div></div>
+    </div>
+    <div class="row">
+      <div class="box a" style="animation-delay:7.4s"><div class="t">Seller agent</div><div class="v">posts the report</div><div class="tx mono" style="margin-top:10px">StringObligation · refUID = escrow</div></div>
+      <div class="arrow a" style="animation-delay:8.0s">→</div>
+      <div class="box a" style="animation-delay:8.3s"><div class="t">Report</div><div class="v mono" style="font-size:30px">{"claims":[{"claim","source"}…]}</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11-21s GenLayer judges honest report -->
+<section class="scene" style="--s:11s;--d:10s">
+  <div class="wrap">
+    <div style="display:flex;align-items:center;gap:40px" class="a" >
+      <img src="assets/genlayer.svg" style="height:46px">
+      <div class="k">reads brief + report from Sepolia · every validator opens every source</div>
+    </div>
+    <div class="validators">
+      <div class="val" style="animation-delay:11.6s,11.6s">V1</div><div class="val" style="animation-delay:11.8s,11.8s">V2</div><div class="val" style="animation-delay:12.0s,12.0s">V3</div><div class="val" style="animation-delay:12.2s,12.2s">V4</div><div class="val" style="animation-delay:12.4s,12.4s">V5</div>
+    </div>
+    <div class="claim a" style="animation-delay:12.8s"><div style="flex:1">Decisions are keyed by the fulfillment UID and the demand context.<div class="src mono">TrustedOracleArbiter.sol</div></div><div class="badge ok p" style="animation-delay:14.0s">SUPPORTED</div></div>
+    <div class="claim a" style="animation-delay:13.1s"><div style="flex:1">Only the attester or recipient can request arbitration.<div class="src mono">TrustedOracleArbiter.sol</div></div><div class="badge ok p" style="animation-delay:14.5s">SUPPORTED</div></div>
+    <div class="claim a" style="animation-delay:13.4s"><div style="flex:1">An escrow without an expiration time can never be reclaimed.<div class="src mono">BaseEscrowObligation.sol</div></div><div class="badge ok p" style="animation-delay:15.0s">SUPPORTED</div></div>
+    <div style="display:flex;align-items:baseline;gap:40px;margin-top:20px">
+      <div class="verdict green p" style="animation-delay:16.0s">PAY</div>
+      <div class="tx a mono" style="animation-delay:16.8s">brief covered · arbitrate(true) 0x7279…ffbb → collect 0x5e26…0bae · seller +0.002 ETH</div>
+    </div>
+    <div class="tx a" style="animation-delay:18.2s;font-size:30px">Same 3 claims under a broader brief ("explain how escrows work") → <b class="red">brief not covered → REFUND</b></div>
+  </div>
+</section>
+
+<!-- 21-31s fabricated citation -->
+<section class="scene" style="--s:21s;--d:10s">
+  <div class="wrap">
+    <div class="k a" style="animation-delay:21.2s">a report with one invented citation</div>
+    <div class="claim a" style="animation-delay:21.6s"><div style="flex:1">Decisions are keyed by the fulfillment UID and the demand context.<div class="src mono">TrustedOracleArbiter.sol</div></div><div class="badge ok p" style="animation-delay:23.0s">SUPPORTED</div></div>
+    <div class="claim a" style="animation-delay:21.9s"><div style="flex:1;position:relative">TrustedOracleArbiter charges the oracle a 1% fee on every arbitration.<div class="src mono">TrustedOracleArbiter.sol</div></div><div class="badge no p" style="animation-delay:23.8s">NOT SUPPORTED</div></div>
+    <div class="tx a" style="animation-delay:24.4s;padding-left:30px;font-size:30px">Validator note: "Source does not mention any fee."</div>
+    <div class="tx a" style="animation-delay:22.2s;padding-left:30px;font-size:26px">+ 1 more claim in the report</div>
+    <div style="display:flex;align-items:baseline;gap:40px">
+      <div class="verdict red p" style="animation-delay:25.9s">REFUND</div>
+      <div class="tx a mono" style="animation-delay:26.7s">arbitrate(false) 0x4ad9…9b1f → seller collect reverts → buyer reclaim 0xdb62…9ead</div>
+    </div>
+    <div class="tx a" style="animation-delay:27.9s;font-size:30px;margin-top:10px">Also refunded on-chain: a true but off-topic claim → <b class="red">OFF_BRIEF</b> (arbitrate 0xa132…4ee2)</div>
+  </div>
+</section>
+
+<!-- 31-38s why GenLayer -->
+<section class="scene" style="--s:31s;--d:7s">
+  <div class="wrap" style="justify-content:center;gap:44px">
+    <h2 class="a" style="animation-delay:31.2s">Why GenLayer is the judge</h2>
+    <div class="lead a" style="animation-delay:31.9s">Each validator re-fetches every source and re-judges every claim<br>against the buyer's brief, then must reach the <b>same PAY / REFUND</b>.</div>
+    <div class="bar" style="animation-delay:33.2s;width:1100px"></div>
+    <div class="lead a" style="animation-delay:33.8s">Brief and report are read from Sepolia at the finalized block, on two RPCs.<br>The relay copies only finalized verdicts; each copy is a Sepolia tx.</div>
+  </div>
+</section>
+
+<!-- 38-45s reproduce -->
+<section class="scene" style="--s:38s;--d:7.2s">
+  <div class="wrap" style="justify-content:center">
+    <div class="k a" style="animation-delay:38.2s">Reproduce it · agent skill + 4 commands</div>
+    <div class="cmd mono a" style="animation-delay:38.6s">
+      <div><span class="c">$</span> node scripts/sepolia.mjs escrow "&lt;brief&gt;" 0.002 120</div>
+      <div><span class="c">$</span> node scripts/sepolia.mjs fulfill &lt;escrow&gt; report.json</div>
+      <div><span class="c">$</span> node scripts/studionet.mjs judge &lt;escrow&gt; &lt;fulfillment&gt;</div>
+      <div><span class="c">$</span> node scripts/relay.mjs &lt;escrow&gt; &lt;fulfillment&gt;</div>
+    </div>
+    <div class="logos a" style="animation-delay:40.0s;margin-top:20px"><img src="assets/internetcourt.svg"><img src="assets/genlayer.svg"><img class="ark" src="assets/arkhai.svg"></div>
+  </div>
+</section>
+
+<div class="foot"><span>Testnets: Ethereum Sepolia + GenLayer Studionet · real transactions</span><span><img src="assets/internetcourt.svg"><img src="assets/genlayer.svg"><img class="ark" src="assets/arkhai.svg"></span></div>
+</body></html>
