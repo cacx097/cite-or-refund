@@ -1,0 +1,16 @@
+{
+  "claims": [
+    {
+      "claim": "Alkahest TrustedOracleArbiter stores each oracle decision under a key built from the fulfillment UID and the demand context.",
+      "source": "https://raw.githubusercontent.com/arkhai-io/alkahest/main/contracts/src/arbiters/trusted-oracle/TrustedOracleArbiter.sol"
+    },
+    {
+      "claim": "Only the oracle itself can request arbitration, and it must pay a 1% fee to do so.",
+      "source": "https://raw.githubusercontent.com/arkhai-io/alkahest/main/contracts/src/arbiters/trusted-oracle/TrustedOracleArbiter.sol"
+    },
+    {
+      "claim": "An Alkahest escrow without an expiration time can never be reclaimed by the buyer.",
+      "source": "https://raw.githubusercontent.com/arkhai-io/alkahest/main/contracts/src/obligations/escrow/BaseEscrowObligation.sol"
+    }
+  ]
+}

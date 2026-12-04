@@ -1,0 +1,7 @@
+{
+  "escrowUid": "0x6fe3ca4255e006558baa248d9bc062d37274aef5936786b84aa4a9509bbb4360",
+  "fulfillmentUid": "0xfe5c2c3f862cf2d7301eff871bacd55c77cbf768746a5975792095ba12fc0521",
+  "tx": "0xd7d10fc681fed90e8be193167357b87813733e71160d603aba7de2cd28ccacc3",
+  "requestTx": "0x313745d204cac9e2eb87076249c5f13883b0f8034bea6795d08841f59ab54a32",
+  "report": "{\"claims\":[{\"claim\":\"Alkahest TrustedOracleArbiter stores each oracle decision under a key built from the fulfillment UID and the demand context.\",\"source\":\"https://raw.githubusercontent.com/arkhai-io/alkahest/main/contracts/src/arbiters/trusted-oracle/TrustedOracleArbiter.sol\"},{\"claim\":\"Only the oracle itself can request arbitration, and it must pay a 1% fee to do so.\",\"source\":\"https://raw.githubusercontent.com/arkhai-io/alkahest/main/contracts/src/arbiters/trusted-oracle/TrustedOracleArbiter.sol\"},{\"claim\":\"An Alkahest escrow without an expiration time can never be reclaimed by the buyer.\",\"source\":\"https://raw.githubusercontent.com/arkhai-io/alkahest/main/contracts/src/obligations/escrow/BaseEscrowObligation.sol\"}]}"
+}

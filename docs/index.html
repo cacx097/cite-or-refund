@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; media-src 'self' https://raw.githubusercontent.com; connect-src https://studio.genlayer.com https://ethereum-sepolia-rpc.publicnode.com https://cdn.jsdelivr.net; form-action 'none'; base-uri 'none'">
+<title>Cite or Refund</title>
+<meta name="description" content="An agent pays for research only if every claim answers the brief and is stated by its cited source. Arkhai Alkahest escrow on Sepolia, judged by GenLayer validators.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="logo.png" alt="" width="30" height="30"><strong>Cite or Refund</strong></div>
+  <div class="logos"><img src="assets/internetcourt.svg" alt="Internet Court"><img src="assets/genlayer.svg" alt="GenLayer"><img class="ark" src="assets/arkhai.svg" alt="Arkhai"></div>
+</header>
+<main>
+<section class="hero">
+  <div class="eyebrow">INTERNET COURT PARTNER DEMO · ARKHAI × GENLAYER</div>
+  <h1>Pay for research only if the <em>citations hold</em>.</h1>
+  <p>A buyer agent locks ETH in an <b>Arkhai Alkahest</b> escrow with a brief. A seller agent posts a report where every claim names its source. <b>GenLayer</b> validators read both from Sepolia, open every source themselves, and must agree on one outcome: <b class="pay">PAY</b> or <b class="refund">REFUND</b>. A relay copies that finalized verdict into Alkahest's <code>TrustedOracleArbiter</code>, which releases or refunds the escrow.</p>
+  <div class="netbar"><span class="dot" id="dot"></span><span id="net">Connecting to GenLayer Studionet…</span>
+    <span>Contract <a id="contract" target="_blank" rel="noopener noreferrer"></a></span>
+    <span>Verdicts stored: <b id="count">–</b></span></div>
+</section>
+
+<section>
+  <h2>Try it: judge a real report</h2>
+  <p class="muted">These two reports are already posted on Sepolia against open 14-day escrows and have not been judged yet. Pressing <b>Judge on GenLayer</b> sends a real <code>judge</code> transaction from a throwaway Studionet key in your browser. It takes 1–3 minutes. The first visitor to press it creates the stored verdict; after that the page shows it.</p>
+  <div id="try" class="cards"></div>
+</section>
+
+<section>
+  <h2>Completed runs</h2>
+  <p class="muted">Judged, relayed and settled on testnets. Escrow state is read live from Sepolia.</p>
+  <div id="past" class="cards"></div>
+</section>
+
+<section>
+  <h2>Look up any fulfillment</h2>
+  <div class="lookup"><input id="uid" placeholder="0x… fulfillment UID" spellcheck="false"><button id="go">Read verdict</button></div>
+  <div id="lookupOut"></div>
+</section>
+
+<section class="how">
+  <h2>How it works</h2>
+  <ol>
+    <li><b>Escrow (Sepolia, Arkhai).</b> <code>NativeTokenEscrowObligation</code> locks the payment; its demand names <code>TrustedOracleArbiter</code>, the oracle address and the brief.</li>
+    <li><b>Report (Sepolia, Arkhai).</b> The seller posts <code>{"claims":[{"claim","source"}]}</code> as a <code>StringObligation</code> that references the escrow, then calls <code>requestArbitration</code>.</li>
+    <li><b>Judge (GenLayer).</b> <code>judge(escrow, fulfillment)</code> reads both attestations at Sepolia's finalized block from two RPC providers, fetches every source, labels each claim <code>SUPPORTED</code> / <code>NOT_SUPPORTED</code> / <code>OFF_BRIEF</code> and checks whether the brief is covered. Validators re-do all of it and must reach the same PAY or REFUND.</li>
+    <li><b>Relay → settle.</b> The relay reads only finalized verdicts and writes <code>arbitrate(fulfillment, brief, PAY?)</code>. The seller can then <code>collect</code>; on REFUND the buyer <code>reclaim</code>s after expiry.</li>
+  </ol>
+  <p class="muted">Limits: the relay is a single signer; a PAY means "each claim is stated by its cited source and answers the brief", not "the report is true". Full notes in the <a id="repo" target="_blank" rel="noopener noreferrer">repository</a>.</p>
+</section>
+</main>
+<footer>Testnets only · Ethereum Sepolia + GenLayer Studionet · <a id="repo2" target="_blank" rel="noopener noreferrer">source</a></footer>
+</body>
+</html>
