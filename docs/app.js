@@ -29,15 +29,20 @@ async function attestation(uid) {
   return sepolia.readContract({ address: CONFIG.eas, abi: EAS_ABI, functionName: "getAttestation", args: [uid] });
 }
 
+async function finalizedOk(uid) {
+  const a = await sepolia.readContract({ address: CONFIG.eas, abi: EAS_ABI, functionName: "getAttestation", args: [uid], blockTag: "finalized" });
+  return a.uid.toLowerCase() === uid.toLowerCase();
+}
+
 async function loadCase(c) {
-  const [e, f] = await Promise.all([attestation(c.escrow), attestation(c.fulfillment)]);
+  const [e, f, ef, ff] = await Promise.all([attestation(c.escrow), attestation(c.fulfillment), finalizedOk(c.escrow), finalizedOk(c.fulfillment)]);
   const [{ demand, amount }] = decodeAbiParameters(parseAbiParameters("(address arbiter, bytes demand, uint256 amount)"), e.data);
   const [{ data }] = decodeAbiParameters(parseAbiParameters("(address oracle, bytes data)"), demand);
   const [brief] = decodeAbiParameters(parseAbiParameters("string"), data);
   const [{ item }] = decodeAbiParameters(parseAbiParameters("(string item, bytes32 schema)"), f.data);
   let claims = [];
   try { claims = JSON.parse(item).claims || []; } catch { /* shown as raw */ }
-  return { e, f, brief, amount, claims };
+  return { e, f, brief, amount, claims, finalized: ef && ff };
 }
 
 async function verdict(fulfillment) {
@@ -66,7 +71,9 @@ function render(el, c, data, vd, withButton) {
     ${claims}
     ${v ? `<div class="verdict ${v.decision}">${v.decision}</div><div class="muted" style="font-size:13.5px">brief covered: <b>${v.brief_covered}</b>${v.coverage_note ? ` · “${esc(v.coverage_note)}”` : ""}${vd.final ? "" : " · <i>not finalized yet</i>"}</div>` : ""}
     <div class="state">${esc(escrowState(data.e))}</div>
-    ${withButton && !v ? `<p><button>Judge on GenLayer</button></p><div class="log"></div>` : ""}`;
+    ${withButton && !v ? (data.finalized
+      ? `<p><button>Judge on GenLayer</button></p><div class="log"></div>`
+      : `<p><button disabled>Judge on GenLayer</button></p><div class="log">Waiting for Sepolia finality (usually 15–20 minutes after the report is posted). The contract only reads finalized state. Reload later.</div>`) : ""}`;
   const btn = el.querySelector("button");
   if (btn) btn.onclick = () => judge(el, c, btn);
 }
