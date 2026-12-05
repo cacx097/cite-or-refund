@@ -20,7 +20,7 @@ relay ──arbitrate(fulfillment, context, PAY?)──▶ TrustedOracleArbiter
 seller collect()  or  buyer reclaim() after expiry
 ```
 
-**45-second demo:** [`video/cite-or-refund-demo.mp4`](video/cite-or-refund-demo.mp4) (built from
+**45-second demo:** [watch on YouTube](https://youtu.be/IglnTNX1Q8o) · file: [`video/cite-or-refund-demo.mp4`](video/cite-or-refund-demo.mp4) (built from
 `video/scene.html` with `video/render.py`; every transaction shown is in the table below).
 
 ## Why GenLayer is the judge, not decoration
